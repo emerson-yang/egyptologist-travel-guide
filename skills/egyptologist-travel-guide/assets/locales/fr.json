@@ -18,5 +18,10 @@
   "crop": "Détail",
   "details": "Indices et sources",
   "direction": "Ordre de lecture incertain. Les numéros indiquent les positions.",
-  "evidence": "Détail de la photo originale sans restitution."
+  "evidence": "Détail de la photo originale sans restitution.",
+  "languageName": "Français",
+  "language": "Langue",
+  "speak": "Écouter",
+  "stop": "Arrêter",
+  "unavailable": "Aucune voix locale disponible pour cette langue."
 }

@@ -1,0 +1,44 @@
+id	en	fr	es	pt	ar	zh-Hans	zh-Hant
+king	king	roi	rey	rei	ملك	国王	國王
+pharaoh	pharaoh	pharaon	faraón	faraó	فرعون	法老	法老
+cartouche	cartouche	cartouche	cartucho	cartucho	خرطوش ملكي	王名圈	王名圈
+throne	throne name	nom de couronnement	nombre de trono	nome de trono	اسم العرش	登基名	登基名
+birth	birth name	nom de naissance	nombre de nacimiento	nome de nascimento	اسم الميلاد	出生名	出生名
+epithet	epithet	épithète	epíteto	epíteto	لقب	称号	稱號
+son	his son	son fils	su hijo	seu filho	ابنه	他的儿子	他的兒子
+stela	stela	stèle	estela	estela	لوحة تذكارية	石碑	石碑
+false-door	false door	fausse porte	falsa puerta	porta falsa	باب وهمي	假门	假門
+relief	relief	relief	relieve	relevo	نقش بارز أو غائر	浮雕	浮雕
+inscription	inscription	inscription	inscripción	inscrição	نقش	铭文	銘文
+papyrus	papyrus	papyrus	papiro	papiro	بردية	莎草纸	莎草紙
+scarab	scarab	scarabée	escarabajo	escaravelho	جعران	圣甲虫	聖甲蟲
+temple	temple	temple	templo	templo	معبد	神庙	神廟
+tomb	tomb	tombe	tumba	túmulo	مقبرة	墓葬	墓葬
+necropolis	necropolis	nécropole	necrópolis	necrópole	جبانة	墓地	墓地
+offering	offering	offrande	ofrenda	oferenda	قربان	供奉	供奉
+formula	offering formula	formule d’offrande	fórmula de ofrenda	fórmula de oferenda	صيغة القرابين	供奉公式	供奉公式
+hieroglyphs	hieroglyphs	hiéroglyphes	jeroglíficos	hieróglifos	علامات هيروغليفية	圣书体符号	聖書體符號
+classifier	determinative	déterminatif	determinativo	determinativo	مخصص	限定符	限定符
+transliteration	transliteration	translittération	transliteración	transliteração	نقل حرفي	规范转写	規範轉寫
+reading	conventional pronunciation	prononciation conventionnelle	pronunciación convencional	pronúncia convencional	النطق الاصطلاحي	约定读音	慣用讀音
+order	reading order	ordre de lecture	orden de lectura	ordem de leitura	ترتيب القراءة	读序	讀序
+uncertain	uncertain reading	lecture incertaine	lectura incierta	leitura incerta	قراءة غير مؤكدة	释读未定	釋讀未定
+anubis	Anubis	Anubis	Anubis	Anúbis	أنوبيس	阿努比斯	阿努比斯
+osiris	Osiris	Osiris	Osiris	Osíris	أوزير	奥西里斯	奧西里斯
+isis	Isis	Isis	Isis	Ísis	إيزيس	伊西丝	伊西絲
+horus	Horus	Horus	Horus	Hórus	حورس	荷鲁斯	荷魯斯
+hathor	Hathor	Hathor	Hathor	Hátor	حتحور	哈索尔	哈索爾
+amun	Amun	Amon	Amón	Amon	آمون	阿蒙	阿蒙
+ra	Ra	Rê	Ra	Rá	رع	拉	拉
+thoth	Thoth	Thot	Tot	Tot	تحوت	托特	托特
+hatshepsut	Hatshepsut	Hatchepsout	Hatshepsut	Hatshepsut	حتشبسوت	哈特谢普苏特	哈特謝普蘇特
+thutmose3	Thutmose III	Thoutmôsis III	Tutmosis III	Tutmés III	تحتمس الثالث	图特摩斯三世	圖特摩斯三世
+ramesses2	Ramesses II	Ramsès II	Ramsés II	Ramsés II	رمسيس الثاني	拉美西斯二世	拉美西斯二世
+giza	Giza	Gizeh	Guiza	Gizé	الجيزة	吉萨	吉薩
+saqqara	Saqqara	Saqqarah	Saqqara	Sacará	سقارة	萨卡拉	薩卡拉
+luxor	Luxor	Louxor	Luxor	Luxor	الأقصر	卢克索	盧克索
+karnak	Karnak	Karnak	Karnak	Karnak	الكرنك	卡纳克	卡納克
+valley	Valley of the Kings	Vallée des Rois	Valle de los Reyes	Vale dos Reis	وادي الملوك	帝王谷	帝王谷
+philae	Philae	Philæ	File	Filas	فيلة	菲莱	菲萊
+abydos	Abydos	Abydos	Abidos	Abidos	أبيدوس	阿拜多斯	阿拜多斯
+dendera	Dendera	Dendérah	Dendera	Dendera	دندرة	丹德拉	丹德拉

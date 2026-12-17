@@ -1,0 +1,66 @@
+[
+  {
+    "file": "01.jpg",
+    "sha256": "406d96fd8c6a9bb8296162338bf8ce9c1d7344afea13b2faa2de20b49b1216b6",
+    "museum": "The Metropolitan Museum of Art",
+    "title": "False Door of the Royal Sealer Neferiu",
+    "number": "12.183.8",
+    "period": "Old Kingdom–First Intermediate Period",
+    "credit": "Gift of J. Pierpont Morgan, 1912",
+    "url": "https://www.metmuseum.org/art/collection/search/543863",
+    "image": "https://images.metmuseum.org/CRDImages/eg/web-large/DP351531.jpg",
+    "visible": [
+      "False-door architectural form",
+      "Upper seated figure at offerings",
+      "Inscribed vertical jambs and central recess"
+    ]
+  },
+  {
+    "file": "02.jpg",
+    "sha256": "abe5bacf4936398a03a19afb677ee084270c7715f096360dbdc3325561ad7ca7",
+    "museum": "The Metropolitan Museum of Art",
+    "title": "Scarab Inscribed Hatshepsut United with Amun",
+    "number": "27.3.205",
+    "period": "New Kingdom",
+    "credit": "Rogers Fund, 1927",
+    "url": "https://www.metmuseum.org/art/collection/search/549719",
+    "image": "https://images.metmuseum.org/CRDImages/eg/web-large/27.3.205_bot.jpg",
+    "visible": [
+      "Oval inscribed face",
+      "Horizontal sign groups including a reed-like sign",
+      "Seated figure in the lower portion"
+    ]
+  },
+  {
+    "file": "03.jpg",
+    "sha256": "cdb46d7284305381741e053317147dea042ac92bce40a98d3a0a6cbe636dc41c",
+    "museum": "The Metropolitan Museum of Art",
+    "title": "Stela depicting Anubis and a mummy on a bed for for Pachom-alal, son of Peteharsomtous",
+    "number": "98.4.60",
+    "period": "Roman Period",
+    "credit": "Gift of Egypt Exploration Fund, 1898",
+    "url": "https://www.metmuseum.org/art/collection/search/571621",
+    "image": "https://images.metmuseum.org/CRDImages/eg/web-large/LC-98_4_60_EGDP035884.jpg",
+    "visible": [
+      "Rounded top and lower line of writing",
+      "Canine-headed figure leaning over a body",
+      "Body on a raised animal-shaped bed"
+    ]
+  },
+  {
+    "file": "04.jpg",
+    "sha256": "9c0d1048f6b7ef32ddb89e78a756244d32f44e8881eee329f202a7b05a9a6398",
+    "museum": "The Metropolitan Museum of Art",
+    "title": "Offering list stela",
+    "number": "57.180.37c",
+    "period": "New Kingdom, Amarna Period",
+    "credit": "Harris Brisbane Dick Fund, 1957",
+    "url": "https://www.metmuseum.org/art/collection/search/577104",
+    "image": "https://images.metmuseum.org/CRDImages/eg/web-large/LC-57_180_37c.jpg",
+    "visible": [
+      "Fragmentary support with irregular edges",
+      "Rows of repeated marks in the lower part",
+      "Loss of the right edge or much of the upper surface"
+    ]
+  }
+]

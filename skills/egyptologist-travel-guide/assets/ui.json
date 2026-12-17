@@ -19,7 +19,12 @@
     "crop": "Detail",
     "details": "Evidence and sources",
     "direction": "Reading order uncertain. Numbers refer to positions.",
-    "evidence": "Detail from the original photo, without reconstruction."
+    "evidence": "Detail from the original photo, without reconstruction.",
+    "languageName": "English",
+    "language": "Language",
+    "speak": "Read aloud",
+    "stop": "Stop",
+    "unavailable": "No matching on-device voice. Install a local voice or read the text."
   },
   "zh-Hans": {
     "brand": "埃及学旅行向导",
@@ -41,7 +46,12 @@
     "crop": "原图局部",
     "details": "证据与来源",
     "direction": "读序未确定，区域编号仅表示位置。",
-    "evidence": "原图局部，未补绘。"
+    "evidence": "原图局部，未补绘。",
+    "languageName": "简体中文",
+    "language": "语言",
+    "speak": "朗读",
+    "stop": "停止",
+    "unavailable": "设备上没有可用的对应语音，请安装本地语音或阅读文字。"
   },
   "zh-Hant": {
     "brand": "埃及學旅行嚮導",
@@ -63,6 +73,11 @@
     "crop": "原圖局部",
     "details": "證據與來源",
     "direction": "讀序尚未確定，區域編號僅表示位置。",
-    "evidence": "原圖局部，未補繪。"
+    "evidence": "原圖局部，未補繪。",
+    "languageName": "繁體中文",
+    "language": "語言",
+    "speak": "朗讀",
+    "stop": "停止",
+    "unavailable": "裝置上沒有可用的對應語音，請安裝本機語音或閱讀文字。"
   }
 }

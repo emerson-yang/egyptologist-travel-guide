@@ -42,6 +42,20 @@ const assert = require('node:assert/strict');
         await page.locator('article').nth(1 % count).getAttribute('id'));
       await page.locator('summary').first().click();
       assert.equal(await page.locator('details[open]').count(), 1);
+      if (await page.locator('#language option').count() > 1) {
+        const reports = await page.evaluate(() => JSON.parse(document.getElementById('translations').textContent));
+        const hash = await page.evaluate(() => location.hash);
+        for (const [i, r] of reports.entries()) {
+          await page.selectOption('#language', String(i));
+          assert.equal(await page.title(), r.data.title);
+          assert.equal(await page.locator('html').getAttribute('dir'), r.dir);
+          assert.equal(await page.locator('article .pair p').first().textContent(), r.data.regions[0].text);
+          assert.equal(await page.locator('details[open]').count(), 1);
+          assert.equal(await page.evaluate(() => location.hash), hash);
+          assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        }
+        await page.selectOption('#language', '0');
+      }
       assert.deepEqual(errors, []);
       await page.close();
       const plain = await browser.newPage({viewport:{width, height:900}, offline:true, javaScriptEnabled:false});

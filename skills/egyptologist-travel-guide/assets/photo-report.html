@@ -5,8 +5,14 @@ body{overflow-wrap:anywhere}select{max-width:100%}
 
 [dir=rtl] body{line-height:1.9}
 button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #896222}
+#reader:not([hidden]){display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;background:#f5f1e7;padding:6px;z-index:10}
+article{scroll-margin-top:100px}article p,section p{white-space:pre-line}
+#speech-status{font-size:.9em}#speak{background:#175d65;color:white}
 </style>
 <main>
+<div id="reader" hidden><select id="language" aria-label="UI_LANGUAGE"></select>
+<button id="speak">UI_SPEAK</button><button id="stop">UI_STOP</button>
+<span id="speech-status" role="status"></span></div>
 <header><small>UI_BRAND</small><h1>TITLE</h1><b>VERSION</b><p>SUMMARY</p>
 <p class="muted">LIMITS</p><p class="muted">UI_HINT</p></header>
 <div class="toolbar">
@@ -22,4 +28,5 @@ CARDS
 <footer>UI_DATE · <bdi>DATE</bdi> · UI_SOUND</footer></main>
 <script>
 const ids=IDS;let scale=1,idx=0;const c=document.querySelector('#canvas'),v=document.querySelector('#viewport'),s=document.querySelector('#choose');ids.forEach(id=>s.add(new Option(id,id)));function zoom(n){scale=Math.max(1,Math.min(5,n));c.style.width=scale*100+'%'}document.querySelector('#plus').onclick=()=>zoom(scale+.5);document.querySelector('#minus').onclick=()=>zoom(scale-.5);document.querySelector('#reset').onclick=()=>{zoom(1);v.scrollTo(0,0)};document.querySelector('#labels').onclick=()=>document.querySelectorAll('.hot').forEach(e=>e.hidden=!e.hidden);function pick(i){idx=(i+ids.length)%ids.length;s.value=ids[idx];location.hash=ids[idx];document.querySelectorAll('.hot').forEach(e=>e.style.borderWidth=e.hash==='#'+ids[idx]?'3px':'1px')}s.onchange=()=>pick(ids.indexOf(s.value));document.querySelector('#prev').onclick=()=>pick(idx-1);document.querySelector('#next').onclick=()=>pick(idx+1);document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=()=>{idx=ids.indexOf(a.hash.slice(1));s.value=ids[idx]});let drag=null;v.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&scale>1&&!e.target.closest('a'))drag=[e.clientX,e.clientY,v.scrollLeft,v.scrollTop]});window.addEventListener('pointermove',e=>{if(drag){v.scrollLeft=drag[2]-e.clientX+drag[0];v.scrollTop=drag[3]-e.clientY+drag[1]}});window.addEventListener('pointerup',()=>drag=null);
-</script></html>
+</script><script type="application/json" id="translations">BUNDLE</script>
+<script>READER</script></html>

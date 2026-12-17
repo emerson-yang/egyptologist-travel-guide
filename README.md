@@ -1,6 +1,6 @@
 # Egyptologist Travel Guide · 埃及学旅行向导
 
-[English](#english) · [中文](#chinese) · [Language packs / 语言包](skills/egyptologist-travel-guide/references/language-packs.md) · [MIT](LICENSE)
+[Install by agent / 分平台安装](AGENT-INSTALL.md) · [English](#english) · [中文](#chinese) · [Language packs / 语言包](skills/egyptologist-travel-guide/references/language-packs.md) · [MIT](LICENSE)
 
 **Explore ancient Egypt in your language.** Ask about a temple, examine a cartouche, or compare an inscription with evidence in a zoomable photo report.
 
@@ -20,6 +20,8 @@
 
 ### Start here
 
+For **Hermes Agent, OpenClaw, WorkBuddy, Codex and other SKILL.md hosts**, follow the [platform guide](AGENT-INSTALL.md). Each host controls access to vision, files, networking and progress messages. With limited tools the guide falls back to an inline answer and discloses missing checks. The steps below use Codex.
+
 1. Download the repository ZIP or a standalone package. Copy the entire [egyptologist-travel-guide](skills/egyptologist-travel-guide) directory containing SKILL.md into `~/.agents/skills/` for personal use or `.agents/skills/` in a project. Back up an older version before replacing it. See [OpenAI skill documentation](https://developers.openai.com/codex/skills/).
 2. Open a new Codex session and type `$egyptologist-travel-guide`. Attach a photo if the client supports vision. If the skill is missing, check for nested folders or duplicate installs and restart the client.
 3. Choose a language in your message. You can ask for “English chat, French report” or change languages later. Without a preference, the guide follows your question or recent conversation. For an image alone with no context, it offers choices and starts in English if no language is selected.
@@ -36,7 +38,7 @@ A reliable preliminary reading when possible, then a self-contained HTML report 
 
 ### Requirements and privacy
 
-Text guidance and the [local reference index](skills/egyptologist-travel-guide/references/offline-index.md) need no Python packages. The reference notes are primarily in Chinese. Photo interpretation requires a vision-capable host. Live information needs web access. Use Python 3.11+ with Pillow for reports. HEIC decoding and automated browser tests are optional. See [setup](#commands).
+Text guidance and the [local reference index](skills/egyptologist-travel-guide/references/offline-index.md) need no Python packages. Start with the [English manual](skills/egyptologist-travel-guide/references/en/field.md), [39 signs](skills/egyptologist-travel-guide/references/en/signs.md) and [43 multilingual concepts](skills/egyptologist-travel-guide/references/glossary.tsv). Detailed specialist notes are also available in Chinese. Photo interpretation requires a vision-capable host. Live information needs web access. Use Python 3.11+ with Pillow for reports. HEIC decoding and automated browser tests are optional. See [setup](#commands).
 
 Local scripts process images on your device. Your AI client may process uploads remotely. Reports embed the photo and details. Check faces, locations and reuse rights before sharing. A language download sends a request for a versioned JSON file to GitHub, without photos or report content.
 
@@ -48,6 +50,8 @@ The [reading workflow](skills/egyptologist-travel-guide/references/reading-revie
 ## 中文
 
 ### 安装与使用
+
+**Hermes Agent、OpenClaw、WorkBuddy、Codex 及其他 SKILL.md 宿主**请先看[分平台安装指南](AGENT-INSTALL.md)。视觉、文件、联网与进度消息取决于宿主。工具不足时提供文字结果并说明未完成的检查。下方以 Codex 为例。
 
 1. 下载仓库 ZIP 或独立安装包，解压后将包含 SKILL.md 的整个 [egyptologist-travel-guide](skills/egyptologist-travel-guide) 目录放进个人目录 `~/.agents/skills/` 或项目的 `.agents/skills/`。更新前备份旧版。可参考 [OpenAI 技能文档](https://developers.openai.com/codex/skills/)。
 2. 在 Codex 新会话中输入 `$egyptologist-travel-guide`，支持视觉的客户端可附照片。找不到时检查目录嵌套、重复安装并重启客户端。
@@ -65,7 +69,7 @@ The [reading workflow](skills/egyptologist-travel-guide/references/reading-revie
 
 ### 运行条件与隐私
 
-纯文字讲解和查阅[本地资料](skills/egyptologist-travel-guide/references/offline-index.md)无需 Python 依赖，内部资料以中文为主。识图需要支持视觉的客户端，实时信息需要联网。建议使用 Python 3.11 以上版本和 Pillow 生成报告，HEIC 解码和浏览器自动检查可选。见[下方命令](#commands)。
+纯文字讲解和查阅[本地资料](skills/egyptologist-travel-guide/references/offline-index.md)无需 Python 依赖，有[英文手册](skills/egyptologist-travel-guide/references/en/field.md)、[39 个常见符号](skills/egyptologist-travel-guide/references/en/signs.md)、[43 个多语言概念](skills/egyptologist-travel-guide/references/glossary.tsv)及中文专题资料。识图需要支持视觉的客户端，实时信息需要联网。建议使用 Python 3.11 以上版本和 Pillow 生成报告，HEIC 解码和浏览器自动检查可选。见[下方命令](#commands)。
 
 本地脚本在设备上处理图片，AI 客户端可能远程处理上传内容。报告含照片和局部图，分享前请检查人脸、地点和授权。语言包下载只向 GitHub 请求对应版本的 JSON，不发送照片或报告正文。
 
@@ -131,6 +135,24 @@ python tools/demo.py --all --check
 ```
 
 [Report format / 报告格式](skills/egyptologist-travel-guide/references/html-template.md) · [Timing tools / 计时工具](skills/egyptologist-travel-guide/references/field-tools.md)
+
+## Multilingual reports and speech · 多语言报告及朗读
+
+Open `dist/demo/multilingual.html` after generating examples. A single file can switch between supplied translations without reloading photos. The assistant must translate the content first. Use one `--alternate` per translation with matching regions and sources. With JavaScript disabled, the primary text remains readable. The narration buttons read the summary or selected detail with a matching local browser voice. Voices vary by device. Read the [report instructions](skills/egyptologist-travel-guide/references/en/reports.md).
+
+生成演示后打开 `dist/demo/multilingual.html`。同一文件可在已准备的译文间切换，照片无需重载。每份完整译文通过一个 `--alternate` 加入，分区与来源须对应。禁用脚本仍可阅读主语言正文。朗读按钮使用浏览器本地语音，朗读摘要或所选区域，实际语音取决于设备。详见[报告说明](skills/egyptologist-travel-guide/references/en/reports.md)。
+
+## Topics and blind pilot · 专题包与盲测
+
+Full and host-specific packages include royal names, mythology, sites and museum research. Lite users can [add selected topics](skills/egyptologist-travel-guide/references/en/topics.md). The [four-object blind pilot](benchmark/README.md) is separate from the skill and uses public-domain Met photos. Scores require an independent reviewer.
+
+完整及平台专用包内置王名、神话、遗址和博物馆研究资料。精简版可[按需添加专题](skills/egyptologist-travel-guide/references/en/topics.md)。[四件实物盲测](benchmark/README.md)使用大都会艺术博物馆公有领域图像，与技能包分开，需独立评分。
+
+## Releases · 发布
+
+From a clean checkout run tests and `python tools/demo.py --all`, then `python tools/release.py`. Packages and checksums go to dist/release. Install PyYAML for the optional archive check with `python tools/check_packages.py`. Keep the SKILL.md and manifest versions in sync. Update checksums whenever pack contents change. Pushing a matching vYYYY.MM.DD.N tag to GitHub triggers tests, packaging and a GitHub Release if Actions has publication permission. A local tag never publishes by itself.
+
+在干净的仓库运行测试和 `python tools/demo.py --all` 后执行 `python tools/release.py`，包与校验值保存在 dist/release。安装 PyYAML 后可用 `python tools/check_packages.py` 验证安装包。保持版本和资源清单一致，资源变更后更新校验值。推送匹配的 vYYYY.MM.DD.N 标签到 GitHub 时，工作流会先测试和打包，再在有权限时创建 GitHub Release。本地标签不会自行发布。
 
 ## License · 许可
 

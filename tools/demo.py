@@ -51,6 +51,12 @@ if __name__ == '__main__':
                         str(folder / 'data.json'), str(folder / 'sample.png'),
                         str(folder / 'report.html'), *(['--check'] if args.check else [])], check=True)
     if args.all:
+        options = [value for code in SAMPLES if code != 'en'
+                   for value in ('--alternate', str(root / code / 'data.json'))]
+        subprocess.run([sys.executable, str(SKILL / 'scripts/render_photo_report.py'),
+                        str(root / 'en/data.json'), str(root / 'en/sample.png'),
+                        str(root / 'multilingual.html'), *options,
+                        *(['--check'] if args.check else [])], check=True)
         links = ''.join(f'<a lang="{k}" dir="auto" href="{k}/report.html">{v[0]}</a>'
                         for k, v in SAMPLES.items())
         (root / 'index.html').write_text(
@@ -60,4 +66,4 @@ if __name__ == '__main__':
             'background:#f5f1e7;color:#174749;font:18px system-ui;padding:1rem}'
             'a{display:block;border-bottom:1px solid #dbd1bb;padding:1rem;color:inherit}'
             'a:hover,a:focus{background:white}</style><h1>Egyptologist Travel Guide</h1>'
-            '<p>Choose a sample report · 选择示例语言</p>' + links + '</html>', encoding='utf-8')
+            '<p>Choose a sample report · 选择示例语言</p>' + '<a href="multilingual.html">All languages · 多语言切换与朗读</a>' + links + '</html>', encoding='utf-8')

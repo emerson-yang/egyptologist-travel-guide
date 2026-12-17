@@ -60,6 +60,10 @@ def install(tag, repo=None, source=None):
     code = locale_key(tag)
     if code not in PACKS:
         raise ValueError('Optional packs: ' + ', '.join(PACKS))
+    return verified_install('locales', code + '.json', repo, source, lambda raw: verify(code, raw))
+
+
+def verified_install(folder, filename, repo, source, validate):
     if source:
         with Path(source).open('rb') as f:
             raw = f.read(LIMIT + 1)
@@ -68,13 +72,13 @@ def install(tag, repo=None, source=None):
             raise ValueError('Set --repo OWNER/REPO or --file PATH')
         version = MANIFEST['version']
         url = (f'https://raw.githubusercontent.com/{repo}/v{version}/skills/'
-               f'egyptologist-travel-guide/assets/locales/{code}.json')
+               f'egyptologist-travel-guide/assets/{folder}/{filename}')
         with build_opener(NoRedirect).open(url, timeout=12) as response:
             raw = response.read(LIMIT + 1)
     if len(raw) > LIMIT:
-        raise ValueError('Language pack too large')
-    verify(code, raw)
-    target = ASSETS / 'locales' / (code + '.json')
+        raise ValueError('Resource pack too large')
+    validate(raw)
+    target = ASSETS / folder / filename
     target.parent.mkdir(parents=True, exist_ok=True)
     temp = tempfile.NamedTemporaryFile(dir=target.parent, delete=False)
     try:

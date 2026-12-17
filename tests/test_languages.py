@@ -1,6 +1,5 @@
-import io
-import json
 import re
+import io
 import shutil
 import subprocess
 import sys
@@ -56,7 +55,7 @@ class Languages(unittest.TestCase):
         shutil.copytree(SKILL, lite, ignore=shutil.ignore_patterns('locales', '__pycache__'))
         source = SKILL / 'assets/locales/fr.json'
         script = lite / 'scripts/language_pack.py'
-        data = make(self.d, 'fr')
+        make(self.d, 'fr')
         cmd = [sys.executable, lite / 'scripts/render_photo_report.py',
                self.d / 'data.json', self.d / 'sample.png', self.d / 'report.html']
         before = subprocess.run(cmd, capture_output=True, check=True)
@@ -70,7 +69,7 @@ class Languages(unittest.TestCase):
 
     def test_versioned_download(self):
         version = pack.MANIFEST['version']
-        self.assertIn(f'version: "{version}"', (SKILL / 'SKILL.md').read_text(encoding='utf-8'))
+        self.assertIn(f'"version": "{version}"', (SKILL / 'SKILL.md').read_text(encoding='utf-8'))
         raw = (SKILL / 'assets/locales/ar.json').read_bytes()
         with patch.object(pack, 'ASSETS', self.d), patch.object(pack, 'build_opener') as opener:
             request = opener.return_value.open

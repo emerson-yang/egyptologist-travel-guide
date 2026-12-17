@@ -54,16 +54,52 @@ def check_review(data, expected):
         raise ValueError(' / '.join(problems))
 
 
-def render(data, image_path):
-    tag = data.get('lang', 'en')
-    ui = labels_for(tag, data.get('ui', {}))
-    direction_page = 'rtl' if locale_key(tag) in ('ar', 'fa', 'he', 'ur', 'ps', 'dv', 'yi') else 'ltr'
+def report_bundle(data, alternates):
+    def urls(item):
+        return [source['url'] for source in item.get('sources', [])]
+
+    def layout(item):
+        return (urls(item), [(r['id'], r['box'], urls(r)) for r in item['regions']])
+
+    reports, seen = [], set()
+    for item in [data, *alternates]:
+        tag = item.get('lang', 'en')
+        code = locale_key(tag)
+        if tag.lower() in seen or layout(item) != layout(data):
+            raise ValueError('Languages must be distinct and region IDs, boxes and source URLs must match')
+        seen.add(tag.lower())
+        for obj, keys in [(item, ('title', 'summary', 'limits', 'date', 'version'))] + [
+                (r, ('title', 'status', 'text')) for r in item['regions']]:
+            if any(not isinstance(obj.get(k), str) or not obj[k].strip() for k in keys):
+                raise ValueError('Incomplete translated report')
+            if any(not src.get('title') for src in obj.get('sources', [])):
+                raise ValueError('Missing source title')
+        for original, translated in zip([data, *data['regions']], [item, *item['regions']]):
+            for key in ('background', 'direction', 'evidence'):
+                if original.get(key) and not translated.get(key):
+                    raise ValueError('Missing translated ' + key)
+        ui = labels_for(tag, item.get('ui', {}))
+        direction = 'rtl' if code in ('ar', 'fa', 'he', 'ur', 'ps', 'dv', 'yi') else 'ltr'
+        # Only export public report fields, never arbitrary private keys from the input.
+        def public(obj, keys):
+            fields = {k: obj[k] for k in keys.split() if k in obj}
+            fields['sources'] = [{'title': src['title']} for src in obj.get('sources', [])]
+            return fields
+        content = public(item, 'title summary limits date version background')
+        content['regions'] = [public(r, 'title status text direction evidence') for r in item['regions']]
+        reports.append(dict(tag=tag, ui=ui, dir=direction, data=content))
+    return reports
+
+
+def render(data, image_path, alternates=()):
+    reports = report_bundle(data, alternates)
+    tag, ui, direction_page = (reports[0][k] for k in ('tag', 'ui', 'dir'))
     image = upright(image_path)
     width, height = image.size
     cards, hotspots, nav, ids = [], [], [], []
     for region in data['regions']:
         rid = region['id']
-        if not re.fullmatch('[A-Za-z][A-Za-z0-9_-]*', rid) or rid in ids or rid in 'plus minus reset labels prev next choose viewport canvas'.split():
+        if not re.fullmatch('[A-Za-z][A-Za-z0-9_-]*', rid) or rid in ids or rid in 'plus minus reset labels prev next choose viewport canvas reader language speak stop speech-status translations'.split():
             raise ValueError('Region IDs must be unique safe identifiers')
         ids.append(rid)
         x, y, x2, y2 = region['box']
@@ -85,6 +121,8 @@ def render(data, image_path):
     values.update(LANG=tag, DIR=direction_page)
     values.update({'UI_' + key.upper(): esc(value) for key, value in ui.items()})
     template = (Path(__file__).resolve().parent.parent / 'assets/photo-report.html').read_text(encoding='utf-8')
+    values['READER'] = (Path(__file__).resolve().parent.parent / 'assets/reader.js').read_text(encoding='utf-8')
+    values['BUNDLE'] = json.dumps(reports, ensure_ascii=False).replace('<', '\\u003c')
     # One pass: never replace tokens inside inserted image data or user text.
     return re.sub(r'\b('+'|'.join(values)+r')\b', lambda match: values[match.group()], template)
 
@@ -93,12 +131,13 @@ if __name__ == '__main__':
     parser.add_argument('data', type=Path)
     parser.add_argument('image', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--alternate', type=Path, action='append', default=[])
     parser.add_argument('--lang', help='Report UI language, e.g. fr or pt-BR')
     parser.add_argument('--log', type=Path)
     parser.add_argument('--review', type=Path, help='Region and phrase checklist JSON')
     parser.add_argument('--check', action='store_true', help='Check in Playwright before publishing')
     args = parser.parse_args()
-    if args.output.suffix.lower() != '.html' or args.output.resolve() in (args.image.resolve(), args.data.resolve()):
+    if args.output.suffix.lower() != '.html' or args.output.resolve() in (args.image.resolve(), args.data.resolve(), *(p.resolve() for p in args.alternate)):
         parser.error('Choose a separate .html output')
     if args.log and args.log.suffix != '.jsonl':
         parser.error('Choose a .jsonl log')
@@ -110,7 +149,7 @@ if __name__ == '__main__':
         check_review(data, json.loads(args.review.read_text(encoding='utf-8')))
         record(args.log, 'coverage-checked', time.perf_counter()-start)
         start = time.perf_counter()
-    result = render(data, args.image)
+    result = render(data, args.image, [json.loads(p.read_text(encoding='utf-8')) for p in args.alternate])
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=args.output.parent, suffix='.html', delete=False) as f:
         temp = Path(f.name)
