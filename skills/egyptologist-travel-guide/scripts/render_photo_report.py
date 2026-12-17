@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Render a local photo report from JSON; requires Pillow. See html-template.md."""
+import argparse
+import base64
+import html
+import io
+import json
+import re
+from pathlib import Path
+import tempfile
+import time
+import subprocess
+from field import upright, record
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+def embed(image):
+    image = image.copy().convert('RGB')
+    image.thumbnail((3000, 3000))
+    buf = io.BytesIO()
+    image.save(buf, format='JPEG', quality=88)
+    return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
+
+def links(items):
+    result = []
+    for item in items:
+        if not item['url'].startswith(('https://', 'http://')):
+            raise ValueError('Source links must be HTTP(S)')
+        result.append('<p><a href="%s">%s</a></p>' % (esc(item['url']), esc(item['title'])))
+    return ''.join(result)
+
+def render(data, image_path):
+    image = upright(image_path)
+    width, height = image.size
+    cards, hotspots, nav, ids = [], [], [], []
+    for region in data['regions']:
+        rid = region['id']
+        if not re.fullmatch('[A-Za-z][A-Za-z0-9_-]*', rid) or rid in ids or rid in 'plus minus reset labels prev next choose viewport canvas'.split():
+            raise ValueError('Region IDs must be unique safe identifiers')
+        ids.append(rid)
+        x, y, x2, y2 = region['box']
+        if not all(type(i) is int for i in region['box']) or not (0 <= x < x2 <= width and 0 <= y < y2 <= height):
+            raise ValueError('Region box outside upright image: ' + rid)
+        title, status = esc(region['title']), esc(region['status'])
+        text = esc(region['text']).replace('\n', '<br>')
+        direction = esc(region.get('direction', '读序未确定；区域编号不表示阅读顺序。'))
+        evidence = esc(region.get('evidence', '原图局部；未补绘。'))
+        crop = image.crop((x, y, x2, y2))
+        crop.thumbnail((1100, 1100))
+        cards.append(f'<article id="{rid}"><h2>{rid} · {title}</h2><b>{status}</b><div class="pair"><img loading="lazy" src="{embed(crop)}" alt="{title}原图局部"><div><p>{text}</p><p class="muted">{direction}</p><details><summary>证据与来源</summary><p>{evidence}</p>{links(region.get("sources", []))}</details></div></div></article>')
+        hotspots.append(f'<a class="hot" href="#{rid}" aria-label="{title}" style="left:{100*x/width}%;top:{100*y/height}%;width:{100*(x2-x)/width}%;height:{100*(y2-y)/height}%"><span>{rid}</span></a>')
+        nav.append(f'<a href="#{rid}">{rid} {title} · {status}</a>')
+    if not ids:
+        raise ValueError('At least one region is required')
+    values = {key: esc(data[key.lower()]) for key in ['TITLE', 'SUMMARY', 'LIMITS', 'DATE', 'VERSION']}
+    values.update(FULL=embed(image), HOT=''.join(hotspots), NAV=''.join(nav), CARDS=''.join(cards), SOURCE='<p>'+esc(data.get('background', '')).replace('\n', '<br>')+'</p>'+links(data.get('sources', [])), IDS=json.dumps(ids))
+    template = (Path(__file__).resolve().parent.parent / 'assets/photo-report.html').read_text(encoding='utf-8')
+    # One pass: never replace tokens inside inserted image data or user text.
+    return re.sub(r'\b('+'|'.join(values)+r')\b', lambda match: values[match.group()], template)
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('data', type=Path)
+    parser.add_argument('image', type=Path)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--log', type=Path)
+    parser.add_argument('--check', action='store_true', help='Check in Playwright before publishing')
+    args = parser.parse_args()
+    if args.output.suffix.lower() != '.html' or args.output.resolve() in (args.image.resolve(), args.data.resolve()):
+        parser.error('Choose a separate .html output')
+    if args.log and args.log.suffix != '.jsonl':
+        parser.error('Choose a .jsonl log')
+    start = time.perf_counter()
+    data = json.loads(args.data.read_text(encoding='utf-8'))
+    result = render(data, args.image)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=args.output.parent, suffix='.html', delete=False) as f:
+        temp = Path(f.name)
+    try:
+        temp.write_text(result, encoding='utf-8')
+        if temp.read_text(encoding='utf-8') != result or result.count('<article id=') != len(data['regions']):
+            raise ValueError('Incomplete output')
+        record(args.log, 'rendered', time.perf_counter()-start)
+        if args.check:
+            check = time.perf_counter()
+            subprocess.run(['node', str(Path(__file__).with_name('check.cjs')), str(temp)], check=True)
+            record(args.log, 'checked', time.perf_counter()-check)
+        temp.replace(args.output)
+        record(args.log, 'published-local')
+    finally:
+        temp.unlink(missing_ok=True)
+    print(args.output)
