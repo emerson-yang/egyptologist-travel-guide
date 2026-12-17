@@ -20,20 +20,36 @@ def record(log, event, duration=None):
 
 
 def summary(log):
+    """Compute deltas in log order. Preserve the previous export on failure."""
     start = prev = None
-    with log.open(encoding='utf-8') as f, log.with_suffix('.csv').open(
-            'w', encoding='utf-8-sig', newline='') as out:
-        writer = csv.writer(out)
-        writer.writerow(['UTC', 'event', 'interval_s', 'elapsed_s', 'tool_s'])
-        for line in f:
+    rows = []
+    with log.open(encoding='utf-8') as f:
+        for number, line in enumerate(f, 1):
             row = json.loads(line)
-            now = datetime.fromisoformat(row['utc'])
+            now = datetime.fromisoformat(row['utc'].replace('Z', '+00:00'))
+            if prev is not None and now < prev:
+                raise ValueError(f'Clock moved backwards at event {number}. Check log order.')
             start = start or now
             event = row['event']
             if event.lstrip().startswith(('=', '+', '-', '@')):
                 event = "'" + event
-            writer.writerow([row['utc'], event, round((now-(prev or now)).total_seconds(), 3),
-                             round((now-start).total_seconds(), 3), row['tool_seconds']])
+            interval = 0.0 if prev is None else (now - prev).total_seconds()
+            rows.append([row['utc'], event, round(interval, 3),
+                         round((now-start).total_seconds(), 3), row['tool_seconds']])
+            prev = now
+    if not rows:
+        raise ValueError('Empty event log')
+    out = tempfile.NamedTemporaryFile(dir=log.parent, mode='w', encoding='utf-8-sig',
+                                      newline='', delete=False)
+    temp = Path(out.name)
+    try:
+        with out:
+            writer = csv.writer(out)
+            writer.writerow(['UTC', 'event', 'interval_s', 'elapsed_s', 'tool_s'])
+            writer.writerows(rows)
+        temp.replace(log.with_suffix('.csv'))
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def upright(path):

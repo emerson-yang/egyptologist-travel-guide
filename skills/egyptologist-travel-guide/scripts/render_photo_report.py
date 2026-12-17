@@ -30,6 +30,29 @@ def links(items):
         result.append('<p><a href="%s">%s</a></p>' % (esc(item['url']), esc(item['title'])))
     return ''.join(result)
 
+def check_review(data, expected):
+    """Catch omissions against a separately recorded list, not translation errors."""
+    if not isinstance(expected, dict) or not expected:
+        raise ValueError('Review must map region IDs to nonempty lists of phrases')
+    regions = {region['id']: region for region in data['regions']}
+    if set(expected) != set(regions):
+        raise ValueError(f'Review region mismatch: {sorted(set(expected) ^ set(regions))}')
+    problems = []
+    for rid, terms in expected.items():
+        if not isinstance(terms, list) or not terms or any(
+                not isinstance(term, str) or not term.strip() for term in terms):
+            raise ValueError(f'Invalid review phrases for {rid}')
+        region = regions[rid]
+        for key in ('text', 'status', 'evidence'):
+            if not isinstance(region.get(key), str) or not region[key].strip():
+                problems.append(f'{rid}: missing {key}')
+        for term in terms:
+            if not any(term in (region.get(k) or '') for k in ('text', 'evidence')):
+                problems.append(f'{rid}: recheck {term}')
+    if problems:
+        raise ValueError(' / '.join(problems))
+
+
 def render(data, image_path):
     image = upright(image_path)
     width, height = image.size
@@ -65,6 +88,7 @@ if __name__ == '__main__':
     parser.add_argument('image', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--log', type=Path)
+    parser.add_argument('--review', type=Path, help='Region and phrase checklist JSON')
     parser.add_argument('--check', action='store_true', help='Check in Playwright before publishing')
     args = parser.parse_args()
     if args.output.suffix.lower() != '.html' or args.output.resolve() in (args.image.resolve(), args.data.resolve()):
@@ -73,6 +97,10 @@ if __name__ == '__main__':
         parser.error('Choose a .jsonl log')
     start = time.perf_counter()
     data = json.loads(args.data.read_text(encoding='utf-8'))
+    if args.review:
+        check_review(data, json.loads(args.review.read_text(encoding='utf-8')))
+        record(args.log, 'coverage-checked', time.perf_counter()-start)
+        start = time.perf_counter()
     result = render(data, args.image)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=args.output.parent, suffix='.html', delete=False) as f:

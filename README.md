@@ -72,3 +72,9 @@ Copy `skills/egyptologist-travel-guide` into `~/.agents/skills/` or a project's 
 ## License
 
 [MIT](LICENSE) applies to original code and documentation. External publications, museum images, linked databases and user photos retain their respective rights.
+
+## 2026.12.17.2 更新
+
+- 修复计时 CSV 中阶段耗时全为零的问题。已有 JSONL 可直接[重新汇总](skills/egyptologist-travel-guide/references/field-tools.md)。
+- 加入[铭文逐区复核](skills/egyptologist-travel-guide/references/reading-review.md)，区分重复公式、不同尊号与未读部分。
+- 最终图解可用 [--review 清单](skills/egyptologist-travel-guide/references/html-template.md#复核清单) 检查漏区、漏词和缺失证据。旧版不带清单的命令仍可运行。
