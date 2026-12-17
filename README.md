@@ -1,10 +1,34 @@
 # Egyptologist Travel Guide · 埃及学旅行向导
 
-[Install by agent / 分平台安装](AGENT-INSTALL.md) · [English](#english) · [中文](#chinese) · [Language packs / 语言包](skills/egyptologist-travel-guide/references/language-packs.md) · [MIT](LICENSE)
+**A multilingual AI agent skill for Egyptian hieroglyphs, museum objects and temple reliefs.** Turn a photo into an interactive guide with annotated regions, source links and a clear account of what remains uncertain.
 
-**Explore ancient Egypt in your language.** Ask about a temple, examine a cartouche, or compare an inscription with evidence in a zoomable photo report.
+**一个能陪你逛博物馆和神庙的多语言 AI 技能。** 拍下古埃及铭文或浮雕，点选照片局部，对照释读、证据和仍有疑问的地方。
 
-**用熟悉的语言探索古埃及。** 了解神庙、辨认王名圈，或在可缩放的照片图解中对照铭文和释读依据。
+[Install / 安装](AGENT-INSTALL.md) · [Download skill ZIP / 下载技能](https://github.com/emerson-yang/egyptologist-travel-guide/releases/download/v2026.12.17.5/egyptologist-travel-guide-2026.12.17.5.zip) · [Offline demo / 离线演示](https://github.com/emerson-yang/egyptologist-travel-guide/releases/download/v2026.12.17.5/demo-2026.12.17.5.zip) · [English](#english) · [中文](#chinese) · [MIT](LICENSE)
+
+One SKILL.md package for **Codex, Hermes Agent, OpenClaw and WorkBuddy**. Photo analysis depends on your agent’s vision support. Open the demo ZIP and launch `multilingual.html` to try the controls with a synthetic image.
+通用包适配多种智能体，识图需要宿主支持视觉。解压演示包并打开 `multilingual.html`，即可通过示意图试用语言切换、缩放与朗读。
+
+### What can we tell from this stela? · 这块碑上能看出什么？
+
+<table><tr><td width="32%">
+<img src="benchmark/photos/03.jpg" alt="Egyptian funerary stela with a jackal-headed figure leaning over a body on a bier" width="240">
+</td><td>
+
+**Try this** — Which figure is Anubis? Point to the evidence. Can you read the line below the scene?
+
+The canine head and the figure bending over the body on a raised bed support the identification of Anubis. The museum catalogue names the deceased. That name still needs independent verification before it can be presented as a reading of the lower line.
+
+**试着问**　哪位是阿努比斯？依据是什么？下方的文字能读出来吗？
+
+犬首形象和俯身照料遗体的姿态支持阿努比斯这一判断。馆藏记录给出了墓主人姓名，但要把它当作下方铭文的译文，还需逐字核对。
+
+[The Met · 98.4.60 · Public Domain](https://www.metmuseum.org/art/collection/search/571621) · [Try four photos / 四张实物测试](benchmark/README.md)
+
+</td></tr></table>
+
+If this guide helped you read an object, star the project to find it again. For a correction, include the region and a museum or publication link.
+如果这份向导帮你看懂了一件文物，欢迎点 Star 收藏。提出释读修正时，请附上相关区域和馆藏或出版物链接。
 
 | Language / 语言 | Try asking / 示例 |
 |---|---|
