@@ -1,6 +1,6 @@
 # Optional field packs
 
-Read only the relevant file in assets/topics. Full installations include royal.md (royal names and formulas), mythology.md (divine attributes and mortuary scenes), sites.md (eight stops), and museums.md (records and provenance). Lite users can install one at a time from a trusted release. Use the current skill directory as working directory.
+Read only the relevant file in assets/topics. Universal installations include royal.md (royal names and formulas), mythology.md (divine attributes and mortuary scenes), sites.md (eight stops), and museums.md (records and provenance). Custom installations can restore one at a time from a trusted release. Use the current skill directory as working directory.
 
 ```sh
 python scripts/topic_pack.py sites --file /path/to/sites.md

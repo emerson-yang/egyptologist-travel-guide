@@ -40,26 +40,10 @@ def build(dest):
         raise ValueError('Inconsistent version')
     save(NAME+'-github', {NAME+'/'+p:v for p,v in tracked.items()})
     save(NAME, {NAME+'/'+p:v for p,v in skill.items()})
-    save(NAME+'-lite', {NAME+'/'+p:v for p,v in skill.items()
-                       if not p.startswith(('assets/locales/', 'assets/topics/'))})
     for sub, label, readme in [('locales','language-packs','references/language-packs.md'),
                                ('topics','topic-packs','references/en/topics.md')]:
         entries = {Path(p).name:v for p,v in skill.items() if p.startswith('assets/'+sub+'/')}
         save(label, {**entries, 'LICENSE':skill['LICENSE'], 'README.md':skill[readme]})
-    for host in ['hermes','openclaw','workbuddy']:
-        files = {p:v for p,v in skill.items() if not p.startswith('agents/')}
-        body = files['SKILL.md'].decode().split('\n---\n',1)[1]
-        front = ['---', 'name: '+NAME]
-        if host == 'hermes':
-            front.extend(['description: Read Egyptian inscriptions and explain ancient sites.',
-                          'license: MIT', 'metadata: {"hermes":{"tags":["egyptology","travel","history"]}}'])
-        else:
-            front.append(skill['SKILL.md'].decode().splitlines()[2])
-        hint = {'hermes':'Use skill_view for bundled references when available. Resolve paths from this skill, not the shell working directory.',
-                'openclaw':'Resolve companion paths from {baseDir}. Use the enabled file tools and return readable inline results if attachments are unavailable.',
-                'workbuddy':'通过当前技能目录读取配套资料。仅在获准的工作目录创建报告。无法显示进度时先给结论再列证据。Follow the user’s language.'}[host]
-        files['SKILL.md'] = ('\n'.join(front+['---','','Release '+VERSION+'. '+hint,''])+body).encode()
-        save(NAME+'-'+host, {NAME+'/'+p:v for p,v in files.items()})
     demo = ROOT / 'dist/demo'
     if not (demo / 'multilingual.html').is_file():
         raise ValueError('Run python tools/demo.py --all first')

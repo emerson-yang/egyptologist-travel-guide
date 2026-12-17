@@ -30,10 +30,10 @@ For **Hermes Agent, OpenClaw, WorkBuddy, Codex and other SKILL.md hosts**, follo
 
 A reliable preliminary reading when possible, then a self-contained HTML report with photo details, region navigation, evidence and open questions. Ask for text only, line-by-line analysis or PDF if preferred. Reopen the latest file for revisions. A downloaded report has no background service or live translator. Local installation does not install the skill on your phone. Transfer the complete HTML to read it in a browser.
 
-### Full or Lite
+### One package for all agents
 
-- **Full** includes the seven interface variants above for offline use. Arabic uses right-to-left text while photos stay in their original orientation.
-- **Lite** includes English and both Chinese variants. For French, Spanish, Portuguese or Arabic, install only the desired JSON pack. See [commands below](#commands). A GitHub download requires an actual public repository with the matching version tag. An offline file works without GitHub.
+- The universal package includes the seven interface variants above for offline use. Arabic uses right-to-left text while photos stay in their original orientation.
+- The agent adapts to enabled tools. [Local preferences and wrappers](skills/egyptologist-travel-guide/references/host-extensions.md) can stay outside the shared installation. Optional packs can restore resources omitted from a custom setup.
 - The assistant writes the content. The renderer changes interface labels only. Other languages can use custom labels or English controls. Chat does not need a language pack.
 
 ### Requirements and privacy
@@ -61,10 +61,10 @@ The [reading workflow](skills/egyptologist-travel-guide/references/reading-revie
 
 证据充分时先给出初步判断，再提供可离线打开的交互式 HTML，包含局部照片、区域导航、证据和未决问题。可以明确要求只给文字、逐行翻译或 PDF。更新后重新打开最新文件。下载的报告没有后台服务或实时翻译功能。本机安装不会自动同步到手机，完整 HTML 可传到手机浏览器查看。
 
-### 完整版与精简版
+### 多平台共用一个安装包
 
-- **完整版**内置上表七种界面版本，可离线使用。阿拉伯语从右向左排版，照片和标注方位保持不变。
-- **精简版**内置英语及简繁中文。法语、西班牙语、葡萄牙语、阿拉伯语可分别[按需安装](#commands)。从 GitHub 下载需要已公开且包含对应版本标签的仓库。也可以离线安装 JSON。
+- 通用包内置上表七种界面版本，可离线使用。阿拉伯语从右向左排版，照片和标注方位保持不变。
+- 智能体按实际可用工具调整流程。[本地偏好和扩展](skills/egyptologist-travel-guide/references/host-extensions.md)可单独保存，无需修改共享技能。自定义安装缺少资源时仍可按需补装。
 - 正文由助手按要求撰写，渲染器负责界面文字。其他语言可提供自定义标签，未提供的控件使用英文。多语言聊天无需安装语言包。
 
 ### 运行条件与隐私
@@ -144,9 +144,9 @@ Open `dist/demo/multilingual.html` after generating examples. A single file can 
 
 ## Topics and blind pilot · 专题包与盲测
 
-Full and host-specific packages include royal names, mythology, sites and museum research. Lite users can [add selected topics](skills/egyptologist-travel-guide/references/en/topics.md). The [four-object blind pilot](benchmark/README.md) is separate from the skill and uses public-domain Met photos. Scores require an independent reviewer.
+The universal skill includes royal names, mythology, sites and museum research. Custom installations can [restore selected topics](skills/egyptologist-travel-guide/references/en/topics.md). The [four-object blind pilot](benchmark/README.md) is separate from the skill and uses public-domain Met photos. Scores require an independent reviewer.
 
-完整及平台专用包内置王名、神话、遗址和博物馆研究资料。精简版可[按需添加专题](skills/egyptologist-travel-guide/references/en/topics.md)。[四件实物盲测](benchmark/README.md)使用大都会艺术博物馆公有领域图像，与技能包分开，需独立评分。
+通用包内置王名、神话、遗址和博物馆研究资料。自定义安装可[按需添加专题](skills/egyptologist-travel-guide/references/en/topics.md)。[四件实物盲测](benchmark/README.md)使用大都会艺术博物馆公有领域图像，与技能包分开，需独立评分。
 
 ## Releases · 发布
 

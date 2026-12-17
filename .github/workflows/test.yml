@@ -21,12 +21,19 @@ jobs:
       - run: node tests/speech.cjs
       - run: python tools/release.py
       - run: python tools/check_packages.py
-      - run: cd dist/release && sha256sum --check SHA256-*.txt
+      - name: Stage only the current verified release
+        run: |
+          set -eu
+          version=$(python -c "from tools.release import VERSION; print(VERSION)")
+          cd dist/release
+          sha256sum --check "SHA256-$version.txt"
+          mkdir -p ../verified
+          cp -- *-"$version".zip "SHA256-$version.txt" ../verified/
       - uses: actions/upload-artifact@v4
         if: startsWith(github.ref, 'refs/tags/v')
         with:
           name: checked-release
-          path: dist/release/
+          path: dist/verified/
           if-no-files-found: error
   release:
     needs: test
