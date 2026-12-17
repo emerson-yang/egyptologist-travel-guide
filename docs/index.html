@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egyptologist Travel Guide | Interactive Egyptian hieroglyphs & museum objects</title>
+<meta name="description" content="Explore Egyptian inscriptions and museum objects with a multilingual AI agent skill. Try three interactive guides with photographs from The Met.">
+<meta property="og:image" content="https://emerson-yang.github.io/egyptologist-travel-guide/temple.jpg">
+<link rel="icon" href="sun.svg">
+<link rel="stylesheet" href="style.css">
+<body>
+<header><nav class="wrap">
+<a class="brand" href="#" dir="ltr"><img src="sun.svg" width="56" alt="">Egyptologist</a>
+<a class="wide" href="#tour" data-t="0"></a><a class="wide" href="#install" data-t="1"></a>
+<label>◎ <select id="language" aria-label="Language"><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ar">العربية</option></select></label>
+<a class="star" href="https://github.com/emerson-yang/egyptologist-travel-guide" dir="ltr"><span>☆</span> GitHub</a></nav>
+<div class="wrap intro">
+<small data-t="2"></small>
+<h1 dir="ltr">Egyptologist<br><i>Travel Guide</i></h1>
+<p data-t="3"></p>
+<div class="row"><a class="gold" href="#tour"><span data-t="4"></span> ↓</a><a class="outline" href="#install" data-t="1"></a></div>
+</div></header>
+<main id="tour" class="wrap">
+<div class="bar"><div><small data-t="0"></small><h2 data-t="5"></h2></div>
+<div id="objects"></div></div>
+<div class="gallery">
+<div class="plate"><div id="photo"><img id="art" alt=""><button class="pin">1</button><button class="pin">2</button></div><button id="zoom">⤢</button></div>
+<article><small id="period"></small><h3 id="title"></h3>
+<div id="details" aria-live="polite"></div>
+<div class="row"><button id="voice" hidden></button><a id="met" target="_blank" rel="noopener"></a></div>
+</article></div>
+</main>
+<section id="install"><div class="wrap"><small>Codex · Hermes Agent · OpenClaw · WorkBuddy</small>
+<h2 data-t="1"></h2><p data-t="6"></p><div class="row">
+<a class="gold" href="https://github.com/emerson-yang/egyptologist-travel-guide/releases/download/v2026.12.17.5/egyptologist-travel-guide-2026.12.17.5.zip" data-t="7"></a>
+<a class="outline" href="https://github.com/emerson-yang/egyptologist-travel-guide/blob/main/AGENT-INSTALL.md" data-t="8"></a></div>
+<footer><span data-t="9"></span><a href="https://github.com/emerson-yang/egyptologist-travel-guide">☆ GitHub · MIT</a></footer></div></section>
+<dialog><button id="close">×</button><img id="large" alt=""></dialog>
+<script src="languages.js"></script><script src="guide.js"></script>
+</body></html>

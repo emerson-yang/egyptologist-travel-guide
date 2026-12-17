@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 50">
+<g stroke="#efc479" stroke-width="2" fill="none"><circle cx="40" cy="17" r="8" fill="#efc479"/><path id="a" d="M40 29Q32 29 25 15L2 7Q8 29 32 32L28 43L40 37M5 14L27 21M11 21L30 26M34 32L40 29"/><use href="#a" transform="translate(80) scale(-1 1)"/></g></svg>

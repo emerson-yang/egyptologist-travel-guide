@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{background:#f7f3ea;color:#2e251c;font:16px/1.6 system-ui,sans-serif}
+.wrap{width:min(85%,1140px);margin:auto}
+a,button,select{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button,select{background:none;border:0;padding:0}
+header,section{color:#fff8ea;background:#191511}
+header{background:linear-gradient(#100a05b0,transparent 32%),linear-gradient(90deg,#100904ae,transparent 78%),url(temple.jpg) center/cover}
+nav,.brand,.row,.bar,#objects,footer,.star{display:flex;align-items:center;gap:18px}
+nav{height:82px;border-bottom:1px solid #ffefd642;font-size:15px;gap:32px}
+.brand{margin-inline-end:auto;font:26px Georgia,serif;gap:10px}
+.star,.outline,.gold{border:1px solid #f6e3bc80;border-radius:6px;padding:12px 23px;font-weight:550}
+.star{padding:4px 16px;gap:8px}
+.star span{font-size:22px;color:#efc479}
+select{max-width:106px}
+option{color:#21180d;background:white}
+.intro{padding:clamp(50px,5vw,90px) 0 6vw;text-align:left}
+small{display:block;text-transform:uppercase;letter-spacing:.17em;font-size:12px;font-weight:650;color:#ebc684}
+small:before{content:"";display:inline-block;width:38px;height:1px;background:currentColor;vertical-align:middle;margin-inline-end:14px}
+h1,h2,h3{font:normal clamp(62px,7vw,110px)/.97 Georgia,serif;letter-spacing:-.045em;margin:22px 0}
+i{color:#edc583}
+p{max-width:495px;font-size:18px;color:#f1e9de;margin:24px 0 30px}
+.gold{color:#211708;background:#efc27b;border-color:#efc27b}
+.gold:hover{background:#ffda9f}
+.outline:hover,.star:hover{background:#ffffff21}
+.wide:hover,article a:hover,footer a:hover{text-decoration:underline}
+.row{flex-wrap:wrap;gap:12px}
+main{padding:60px 0 80px}
+h2{font-size:clamp(36px,3.9vw,60px);line-height:1.15;margin:10px 0}
+main small,article a,#voice{color:#88591e}
+.bar,footer{justify-content:space-between;flex-wrap:wrap}
+#objects button{border:2px solid transparent;border-radius:8px;padding:3px}
+#objects button[aria-pressed=true],#objects button:hover{border-color:#ab752b}
+#objects img{display:block;width:67px;height:75px;object-fit:cover;border-radius:4px}
+.gallery{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;background:#fffdf8;border-radius:12px;overflow:hidden;border:1px solid #e3d8c6}
+.plate{position:relative;background:#29251f;display:grid;place-items:center;direction:ltr}
+#photo{position:relative;width:min(100%,var(--width))}
+#art{display:block;width:100%}
+.pin,#zoom,#close{position:absolute;width:39px;height:39px;border-radius:50%;background:#20170beb;color:white;border:1px solid #f7d087;box-shadow:0 0 0 5px #ffd98b55}
+.pin{transform:translate(-50%,-50%)}
+.pin[aria-pressed=true],.pin:hover{background:#ffda8b;color:#171009}
+#zoom,#close{right:15px;top:15px;font-size:23px;box-shadow:none}
+article{padding:clamp(24px,4vw,70px);align-self:center}
+h3{font-size:clamp(34px,3vw,52px);line-height:1.1}
+#details button{width:100%;border-top:1px solid #ddd1bb;padding:15px 0;text-align:start;font-weight:600}
+#details button[aria-pressed=true]{color:#88591e}
+#details p{color:#625749;font-size:17px;margin:0 0 20px}
+article .row{margin-top:16px;font-size:15px}
+#voice{border:1px solid;border-radius:20px;padding:5px 14px}
+dialog{padding:0;border:none;max-width:96vw;max-height:92vh}
+dialog::backdrop{background:#100c08ed}
+dialog img{display:block;width:min(950px,155vw)}
+section{padding:68px 0 26px}
+section p{max-width:700px}
+footer{border-top:1px solid #fff3;margin-top:58px;padding-top:22px;font-size:13px;color:#d4c9b5}
+:lang(ar){letter-spacing:normal}
+[dir=rtl] .intro p{margin-right:auto}
+@media(max-width:950px){.wide{display:none}header{background-position:61% center}.gallery{grid-template-columns:46% 54%}.intro p{max-width:430px}}
+@media(max-width:720px){
+.wrap{width:90%}nav{height:66px;gap:10px;font-size:13px}.brand{font-size:19px;gap:4px}.brand img{width:35px}.star{padding:2px 7px;gap:4px}label{font-size:0}select{font-size:13px;width:78px}
+header{background:linear-gradient(#100905aa,transparent 25%,#120c07dc 53%,#120c07 95%),url(temple.jpg) 90% top/auto 400px no-repeat,#120c07}
+.intro{padding:170px 0 44px}
+h1{font-size:min(15vw,74px);margin:14px 0}
+p{font-size:16px;margin:18px 0 22px}small{font-size:11px}
+.gold,.outline{padding:11px 15px;font-size:14px}
+main{padding:38px 0}.gallery{grid-template-columns:100%;margin-top:16px}
+#objects{gap:10px}#objects img{width:50px;height:54px}
+article{padding:22px}section{padding-top:42px}
+}
+@media(max-width:365px){.brand img{display:none}}
+@media(min-width:951px){header{background-position:80% center;background-image:linear-gradient(#100a05b0,transparent 32%),linear-gradient(90deg,#100904ef,#100904ab 34%,transparent 72%),url(temple.jpg)}}

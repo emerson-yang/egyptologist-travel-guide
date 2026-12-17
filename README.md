@@ -4,7 +4,7 @@
 
 **一个能陪你逛博物馆和神庙的多语言 AI 技能。** 拍下古埃及铭文或浮雕，点选照片局部，对照释读、证据和仍有疑问的地方。
 
-[Install / 安装](AGENT-INSTALL.md) · [Download skill ZIP / 下载技能](https://github.com/emerson-yang/egyptologist-travel-guide/releases/download/v2026.12.17.5/egyptologist-travel-guide-2026.12.17.5.zip) · [Offline demo / 离线演示](https://github.com/emerson-yang/egyptologist-travel-guide/releases/download/v2026.12.17.5/demo-2026.12.17.5.zip) · [English](#english) · [中文](#chinese) · [MIT](LICENSE)
+[Interactive tour / 在线体验](https://emerson-yang.github.io/egyptologist-travel-guide/) · [Install / 安装](AGENT-INSTALL.md) · [Download skill ZIP / 下载技能](https://github.com/emerson-yang/egyptologist-travel-guide/releases/download/v2026.12.17.5/egyptologist-travel-guide-2026.12.17.5.zip) · [Offline demo / 离线演示](https://github.com/emerson-yang/egyptologist-travel-guide/releases/download/v2026.12.17.5/demo-2026.12.17.5.zip) · [English](#english) · [中文](#chinese) · [MIT](LICENSE)
 
 One SKILL.md package for **Codex, Hermes Agent, OpenClaw and WorkBuddy**. Photo analysis depends on your agent’s vision support. Open the demo ZIP and launch `multilingual.html` to try the controls with a synthetic image.
 通用包适配多种智能体，识图需要宿主支持视觉。解压演示包并打开 `multilingual.html`，即可通过示意图试用语言切换、缩放与朗读。
