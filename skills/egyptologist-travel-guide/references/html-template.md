@@ -30,3 +30,7 @@ sources 为 `{ "title": "来源标题", "url": "https://…" }` 数组；不是�
 `python scripts/render_photo_report.py data.json upright.jpg report.html --review review.json --log run.jsonl`
 
 每区 text、evidence、status 必须有内容。每个短语要原样出现在该区的 text 或 evidence，其他区、标题和链接均不计。短语与报告使用相同语言。不要求指定答案，例如“神名后有两处残迹，尊号未读定”可保留未决。可同时启用 --check。区域增删、漏词或缺证据会中止替换，回看原图并处理差异后重试。不得为通过检查而插入无内容的词表。此功能只查漏写和错区，不能判断释读是否正确，也无法发现初读清单自身漏掉的字。
+
+## Languages
+
+Set `"lang": "fr"` in report JSON or override with `--lang fr`. The full package includes en, fr, es, pt, ar, zh-Hans and zh-Hant. Region tags such as pt-BR, ar-EG and zh-TW select the appropriate family. For Lite, see [optional packs](language-packs.md). If omitted, standalone rendering uses English. For other languages write the content in the requested language and supply a translated `ui` object using keys from `assets/ui.json` (missing labels fall back to English). The renderer never sends text or images to a translation service. It only localizes controls and defaults. Author title, summary, limits, version, background, source descriptions and every region in the selected language. Keep review phrases in sync. Arabic text uses right-to-left layout while photo coordinates remain left-based. A saved report contains the chosen language only. To switch, request another rendering with translated content.

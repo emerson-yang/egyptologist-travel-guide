@@ -1,0 +1,22 @@
+{
+  "brand": "Guia de egiptologia",
+  "hint": "Selecione uma área para ver o detalhe e a explicação. Abra a versão mais recente para consultar as alterações.",
+  "plus": "Ampliar +",
+  "minus": "Reduzir −",
+  "reset": "Repor",
+  "labels": "Mostrar ou ocultar etiquetas",
+  "prev": "Anterior",
+  "next": "Seguinte",
+  "choose": "Escolher uma área",
+  "guide": "A navegação segue a disposição das áreas na foto. A ordem de leitura pode variar. Após ampliar, arraste a imagem ou use a barra de deslocamento.",
+  "photo": "Foto completa",
+  "coverage": "Índice de áreas",
+  "caution": "Algumas áreas foram decifradas apenas em parte.",
+  "sources": "Contexto e fontes",
+  "date": "Data do relatório",
+  "sound": "A pronúncia convencional facilita a leitura moderna. A pronúncia antiga pode ter sido diferente.",
+  "crop": "Detalhe",
+  "details": "Evidências e fontes",
+  "direction": "Ordem de leitura incerta. Os números indicam posições.",
+  "evidence": "Detalhe da foto original sem reconstrução."
+}

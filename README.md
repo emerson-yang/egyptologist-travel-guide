@@ -1,35 +1,91 @@
 # Egyptologist Travel Guide · 埃及学旅行向导
 
-面向中文旅行者的 Codex 技能。拍下一块石碑、神庙浮雕或展签，先了解画面中能可靠读出的内容，再对照照片分区查看证据、释义和未解问题。
+[English](#english) · [中文](#chinese) · [Language packs / 语言包](skills/egyptologist-travel-guide/references/language-packs.md) · [MIT](LICENSE)
 
-Chinese-language Egyptology guide for Codex. Includes local reference notes, a hieroglyph Unicode inspector and a self-contained HTML report generator. [English setup](#english-setup)
+**Explore ancient Egypt in your language.** Ask about a temple, examine a cartouche, or compare an inscription with evidence in a zoomable photo report.
 
-## 怎么使用
+**用熟悉的语言探索古埃及。** 了解神庙、辨认王名圈，或在可缩放的照片图解中对照铭文和释读依据。
 
-安装后，在支持图片的会话中附上照片，并试着这样问。
+| Language / 语言 | Try asking / 示例 |
+|---|---|
+| English | Explain this relief in English. Show me what is uncertain. |
+| Français | Explique cette inscription en français et indique les passages incertains. |
+| Español | ¿Qué dice esta estela? Prepara un informe en español. |
+| Português | Explica este relevo em português e indica o que ainda é incerto. |
+| العربية | اشرح هذا النقش بالعربية ووضّح الأجزاء غير المؤكدة. |
+| 简体中文 | 请用简体中文解读这块碑，标出还不能确定的地方。 |
+| 繁體中文 | 請用繁體中文解讀這段銘文，並附上局部圖解。 |
 
-> $egyptologist-travel-guide 这块碑在说什么？先告诉我有把握的内容，再做一份分区图解。
+## English
 
-> 这个王名圈能确认是哪位法老吗？请把能看清的符号和推断分开。
+### Start here
 
-> 我在卡纳克神庙，只有两分钟，请只告诉我眼前最值得看的三个细节，不用生成文件。
+1. Download the repository ZIP or a standalone package. Copy the entire [egyptologist-travel-guide](skills/egyptologist-travel-guide) directory containing SKILL.md into `~/.agents/skills/` for personal use or `.agents/skills/` in a project. Back up an older version before replacing it. See [OpenAI skill documentation](https://developers.openai.com/codex/skills/).
+2. Open a new Codex session and type `$egyptologist-travel-guide`. Attach a photo if the client supports vision. If the skill is missing, check for nested folders or duplicate installs and restart the client.
+3. Choose a language in your message. You can ask for “English chat, French report” or change languages later. Without a preference, the guide follows your question or recent conversation. For an image alone with no context, it offers choices and starts in English if no language is selected.
 
-默认用中文，照片任务优先给出可靠的初步判断，再在同一轮中核验。交互式 HTML 支持缩放、区域跳转和展开证据。需要逐行翻译或 PDF 时请明确提出。静态 HTML 可离线查看内嵌内容，外链需联网。修订后重新打开最新文件，已下载的旧副本不会自动更新。
+### What you get
 
-## 安装
+A reliable preliminary reading when possible, then a self-contained HTML report with photo details, region navigation, evidence and open questions. Ask for text only, line-by-line analysis or PDF if preferred. Reopen the latest file for revisions. A downloaded report has no background service or live translator. Local installation does not install the skill on your phone. Transfer the complete HTML to read it in a browser.
 
-1. 下载仓库 ZIP 并解压，找到 [skills/egyptologist-travel-guide](skills/egyptologist-travel-guide)，或直接解压独立技能包。
-2. 将含有 SKILL.md 的整个 egyptologist-travel-guide 目录放进个人目录 `~/.agents/skills/`，或项目的 `.agents/skills/`。已安装旧版时先备份并替换，避免同名多份。详见 [OpenAI 技能文档](https://developers.openai.com/codex/skills/)。
-3. 在 Codex 中新开会话，输入 `$egyptologist-travel-guide` 选择技能。如果找不到，检查是否多套了一层目录，再重启客户端。
+### Full or Lite
 
-macOS / Linux 在解压后的仓库根目录运行以下命令可完成首次复制。
+- **Full** includes the seven interface variants above for offline use. Arabic uses right-to-left text while photos stay in their original orientation.
+- **Lite** includes English and both Chinese variants. For French, Spanish, Portuguese or Arabic, install only the desired JSON pack. See [commands below](#commands). A GitHub download requires an actual public repository with the matching version tag. An offline file works without GitHub.
+- The assistant writes the content. The renderer changes interface labels only. Other languages can use custom labels or English controls. Chat does not need a language pack.
+
+### Requirements and privacy
+
+Text guidance and the [local reference index](skills/egyptologist-travel-guide/references/offline-index.md) need no Python packages. The reference notes are primarily in Chinese. Photo interpretation requires a vision-capable host. Live information needs web access. Use Python 3.11+ with Pillow for reports. HEIC decoding and automated browser tests are optional. See [setup](#commands).
+
+Local scripts process images on your device. Your AI client may process uploads remotely. Reports embed the photo and details. Check faces, locations and reuse rights before sharing. A language download sends a request for a versioned JSON file to GitHub, without photos or report content.
+
+### Quality and contributions
+
+The [reading workflow](skills/egyptologist-travel-guide/references/reading-review.md) checks repeated formulas and uncertain titles. A checklist can flag omissions but cannot establish an accurate translation. Review [sources](skills/egyptologist-travel-guide/references/sources-and-verification.md) before citing a reading. To suggest a correction, include the region, evidence and publication or museum link. Share only material you may redistribute. Run tests and check the [regression cases](skills/egyptologist-travel-guide/references/regression-cases.md) before contributing.
+
+<a id="chinese"></a>
+## 中文
+
+### 安装与使用
+
+1. 下载仓库 ZIP 或独立安装包，解压后将包含 SKILL.md 的整个 [egyptologist-travel-guide](skills/egyptologist-travel-guide) 目录放进个人目录 `~/.agents/skills/` 或项目的 `.agents/skills/`。更新前备份旧版。可参考 [OpenAI 技能文档](https://developers.openai.com/codex/skills/)。
+2. 在 Codex 新会话中输入 `$egyptologist-travel-guide`，支持视觉的客户端可附照片。找不到时检查目录嵌套、重复安装并重启客户端。
+3. 直接指定语言，例如“用中文讲解、法语出报告”，也可以中途切换。未指定时跟随提问或近期对话语言。首次只发照片且没有语言线索时会提供选项，未选择时先用英文。
+
+### 交付内容
+
+证据充分时先给出初步判断，再提供可离线打开的交互式 HTML，包含局部照片、区域导航、证据和未决问题。可以明确要求只给文字、逐行翻译或 PDF。更新后重新打开最新文件。下载的报告没有后台服务或实时翻译功能。本机安装不会自动同步到手机，完整 HTML 可传到手机浏览器查看。
+
+### 完整版与精简版
+
+- **完整版**内置上表七种界面版本，可离线使用。阿拉伯语从右向左排版，照片和标注方位保持不变。
+- **精简版**内置英语及简繁中文。法语、西班牙语、葡萄牙语、阿拉伯语可分别[按需安装](#commands)。从 GitHub 下载需要已公开且包含对应版本标签的仓库。也可以离线安装 JSON。
+- 正文由助手按要求撰写，渲染器负责界面文字。其他语言可提供自定义标签，未提供的控件使用英文。多语言聊天无需安装语言包。
+
+### 运行条件与隐私
+
+纯文字讲解和查阅[本地资料](skills/egyptologist-travel-guide/references/offline-index.md)无需 Python 依赖，内部资料以中文为主。识图需要支持视觉的客户端，实时信息需要联网。建议使用 Python 3.11 以上版本和 Pillow 生成报告，HEIC 解码和浏览器自动检查可选。见[下方命令](#commands)。
+
+本地脚本在设备上处理图片，AI 客户端可能远程处理上传内容。报告含照片和局部图，分享前请检查人脸、地点和授权。语言包下载只向 GitHub 请求对应版本的 JSON，不发送照片或报告正文。
+
+### 质量与贡献
+
+[逐区复核](skills/egyptologist-travel-guide/references/reading-review.md)关注重复公式和不确定的称号。清单能提醒遗漏，译文是否正确仍需核实[文献和馆藏资料](skills/egyptologist-travel-guide/references/sources-and-verification.md)。欢迎提交纠错建议，请注明区域、依据和文献或馆藏链接，仅分享允许再分发的材料。提交前请运行测试并核对[回归案例](skills/egyptologist-travel-guide/references/regression-cases.md)。
+
+<a id="commands"></a>
+## Commands · 操作命令
+
+**First install from the repository root · 在仓库根目录首次安装**
+
+macOS / Linux
 
 ```sh
 mkdir -p "$HOME/.agents/skills"
 test ! -e "$HOME/.agents/skills/egyptologist-travel-guide" && cp -R skills/egyptologist-travel-guide "$HOME/.agents/skills/"
 ```
 
-Windows PowerShell 首次安装可运行
+Windows PowerShell
 
 ```powershell
 $Root = Join-Path $HOME '.agents/skills'
@@ -39,42 +95,45 @@ if (-not (Test-Path (Join-Path $Root 'egyptologist-travel-guide'))) {
 }
 ```
 
-## 可选工具和演示
+**Optional UI packs · 可选语言包**
 
-纯文字问答及查阅[离线资料](skills/egyptologist-travel-guide/references/offline-index.md)无需安装依赖。识图依赖宿主的视觉能力，核验当前开放时间等信息需要联网。安装本地技能不会自动同步到手机。手机可以用浏览器打开已传到设备的完整 HTML。
+Run one command inside the writable installed skill folder. Replace OWNER/REPO with the published repository, or use a local JSON file. Codes are fr, es, pt and ar. The installer checks SHA-256. See [pack instructions](skills/egyptologist-travel-guide/references/language-packs.md).
 
-生成图解需要在执行脚本的 Python 环境中安装 Pillow。推荐 Python 3.11 或更高，以下命令在仓库根目录执行。独立安装包可从技能目录直接安装 requirements.txt。使用虚拟环境时，请告知助手解释器位置。
+在可写的已安装技能目录中任选一种方式。将 OWNER/REPO 替换为已发布的仓库，或指定本地 JSON。语言代码为 fr、es、pt、ar。安装前会校验 SHA-256。详见[语言包说明](skills/egyptologist-travel-guide/references/language-packs.md)。
+
+```sh
+python scripts/language_pack.py fr --repo OWNER/REPO
+python scripts/language_pack.py ar --file /path/to/ar.json
+```
+
+**Reports, tests and samples · 生成报告、运行测试及演示**
+
+From the full repository root. In PowerShell replace the activation command with `.venv\Scripts\Activate.ps1`. Use the same Python environment for the assistant. Standalone users can install requirements.txt from their skill folder.
+
+从完整仓库根目录运行。PowerShell 请用 `.venv\Scripts\Activate.ps1` 激活环境。助手需使用同一 Python 环境。独立安装包可直接在技能目录安装 requirements.txt。
 
 ```sh
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r skills/egyptologist-travel-guide/requirements.txt
-python tools/demo.py
 python -m unittest discover -s tests -v
+python tools/demo.py --all
 ```
 
-Windows 使用 `.venv\Scripts\Activate.ps1` 激活环境。打开 `dist/demo/report.html` 试点两个图形，配套 data.json 可作为[报告数据示例](skills/egyptologist-travel-guide/references/html-template.md)。演示不需要私人照片或模型调用。
+Open `dist/demo/index.html` to choose a sample language. Use requirements-heic.txt or heif-convert for HEIC. Optional offline browser checks require Node.js 22 and Playwright. Run only on trusted templates.
 
-- HEIC 可改装 requirements-heic.txt 或使用系统 heif-convert。遇到多图容器或不支持的编码时请导出单张 JPEG/PNG。
-- 自动浏览器检查可选。在仓库根目录使用 Node.js 22，运行 `npm install --no-save playwright`、`npx playwright install chromium`，然后运行 `python tools/demo.py --check`。只检查本地可信模板。
-- [现场工具](skills/egyptologist-travel-guide/references/field-tools.md)提供图片准备、批量裁切及分步计时示例。脚本自动记录自身用时，聊天发送和外部检索需另记时间点。
+打开 `dist/demo/index.html` 选择示例语言。HEIC 可使用 requirements-heic.txt 或 heif-convert。可选的离线浏览器检查需要 Node.js 22 和 Playwright，仅检查可信模板。
 
-## 准确性和隐私
+```sh
+npm install --no-save playwright
+npx playwright install chromium
+python tools/demo.py --all --check
+```
 
-- 可以查阅[识读方法](skills/egyptologist-travel-guide/references/hieroglyph-method.md)与[资料来源](skills/egyptologist-travel-guide/references/sources-and-verification.md)。这套工具不能独立完成圣书体 OCR。类例无法证明当前文物身份，教学转写和现代约定读音也有局限。
-- 图片处理脚本在本机执行。模型服务、联网检索及上传行为受所用客户端和服务配置影响。生成的 HTML **内嵌照片与局部图**，请先检查人脸、展签、位置和版权。不要将私人照片、日志或报告提交到公开仓库。
-- 欢迎提交纠错建议，请注明区域、可核验的出版物或馆藏链接以及不确定性。仅提供有权再分发的材料。修改后运行上面的测试并参考[识读案例](skills/egyptologist-travel-guide/references/regression-cases.md)。自动化测试只验证工具行为，不能证明译文正确。
+[Report format / 报告格式](skills/egyptologist-travel-guide/references/html-template.md) · [Timing tools / 计时工具](skills/egyptologist-travel-guide/references/field-tools.md)
 
-## English setup
+## License · 许可
 
-Copy `skills/egyptologist-travel-guide` into `~/.agents/skills/` or a project's `.agents/skills/`. Start a new Codex session and invoke `$egyptologist-travel-guide`. Chinese is the default language. Ask for English explanations if preferred. For reports, install the skill's requirements.txt in the Python environment used by Codex. Run `python tools/demo.py` from this repository for a synthetic example. Reports embed your photos. Review before sharing.
+[MIT](LICENSE) covers original code and documentation. External publications, linked databases, museum images and user photos retain their respective rights.
 
-## License
-
-[MIT](LICENSE) applies to original code and documentation. External publications, museum images, linked databases and user photos retain their respective rights.
-
-## 2026.12.17.2 更新
-
-- 修复计时 CSV 中阶段耗时全为零的问题。已有 JSONL 可直接[重新汇总](skills/egyptologist-travel-guide/references/field-tools.md)。
-- 加入[铭文逐区复核](skills/egyptologist-travel-guide/references/reading-review.md)，区分重复公式、不同尊号与未读部分。
-- 最终图解可用 [--review 清单](skills/egyptologist-travel-guide/references/html-template.md#复核清单) 检查漏区、漏词和缺失证据。旧版不带清单的命令仍可运行。
+原创代码和文档采用 [MIT](LICENSE) 许可。外部出版物、数据库、馆藏图像和用户照片的权利归各自所有者。

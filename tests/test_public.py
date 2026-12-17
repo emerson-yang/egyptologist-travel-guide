@@ -14,7 +14,7 @@ class Reports(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.d = Path(tmp.name)
-        self.data = make(self.d)
+        self.data = make(self.d, 'zh-Hans')
 
     def invoke(self, script, *args):
         return subprocess.run([sys.executable, SKILL / 'scripts' / script, *args],
@@ -37,7 +37,7 @@ class Reports(unittest.TestCase):
         original = self.render()
         for bad in [dict(id='A'), dict(id='next'), dict(box=[0, 0, 999, 480]),
                     dict(sources=[dict(url='javascript:alert(1)', title='test')])]:
-            self.data = make(self.d)
+            self.data = make(self.d, 'zh-Hans')
             self.data['regions'][1].update(bad)
             with self.assertRaises(subprocess.CalledProcessError):
                 self.render()

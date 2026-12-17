@@ -1,0 +1,22 @@
+{
+  "brand": "Guide égyptologique",
+  "hint": "Sélectionnez une zone pour voir le détail et son explication. Ouvrez la dernière version pour lire les mises à jour.",
+  "plus": "Agrandir +",
+  "minus": "Réduire −",
+  "reset": "Réinitialiser",
+  "labels": "Afficher ou masquer les repères",
+  "prev": "Précédente",
+  "next": "Suivante",
+  "choose": "Choisir une zone",
+  "guide": "La navigation suit la disposition des zones sur la photo. L’ordre de lecture peut différer. Après un zoom, faites glisser l’image ou faites défiler la page.",
+  "photo": "Photo entière",
+  "coverage": "Index des zones",
+  "caution": "Certaines zones ne sont que partiellement déchiffrées.",
+  "sources": "Contexte et sources",
+  "date": "Date du rapport",
+  "sound": "La prononciation conventionnelle facilite la lecture moderne. La prononciation antique pouvait être différente.",
+  "crop": "Détail",
+  "details": "Indices et sources",
+  "direction": "Ordre de lecture incertain. Les numéros indiquent les positions.",
+  "evidence": "Détail de la photo originale sans restitution."
+}

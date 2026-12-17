@@ -18,6 +18,16 @@ const assert = require('node:assert/strict');
       })));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
         [...document.querySelectorAll('a[href^="#"]')].every(a => document.getElementById(a.hash.slice(1)))));
+      assert(await page.evaluate(() => {
+        const canvas = document.querySelector('#canvas').getBoundingClientRect();
+        const isArabic = document.documentElement.lang.toLowerCase().split('-')[0] === 'ar';
+        return (!isArabic || getComputedStyle(document.body).direction === 'rtl') &&
+          [...document.querySelectorAll('.hot')].every(a => {
+            const box = a.getBoundingClientRect();
+            const expected = canvas.left + canvas.width * parseFloat(a.style.left) / 100;
+            return Math.abs(expected - box.left) < 2 && box.right <= canvas.right + 1;
+          });
+      }));
       const count = await page.locator('article').count();
       assert(count && count === await page.locator('.hot').count());
       const size = () => page.locator('#canvas').evaluate(e => e.offsetWidth);

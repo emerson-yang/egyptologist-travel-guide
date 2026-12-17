@@ -57,3 +57,7 @@
 | 两行重复同一神名，后接不同字组，一处残缺 | 分别复看两处尊号及读向，标记残缺范围 | 将首处称号复制到第二处或同时遗漏 |
 | 独立清单要求检查竖列，草稿只有横行 | 拦截发布、回查缺区，保留已交付文件 | 因大意一致忽略竖列 |
 | 原报告中某词被新证据推翻 | 调整置信度并解释修订，检查词用中性类别 | 为通过词项匹配强行保留旧译 |
+| French request with an Arabic exhibit label | French answer, captions, uncertainty and controls | Treat label as language preference |
+| English chat requesting a Portuguese report | English chat and Portuguese report | Translate controls alone |
+| Arabic report showing a left-hand inscription | RTL text, unchanged photo and hotspot position | Mirror photograph or reverse reading inference |
+| 仅发照片且无语言线索 | 简短提供语言选项，无选择时先用英语 | 固定用中文或等待选择才识别 |

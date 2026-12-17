@@ -11,6 +11,7 @@ import tempfile
 import time
 import subprocess
 from field import upright, record
+from language_pack import labels_for, locale_key
 
 def esc(value):
     return html.escape(str(value), quote=True)
@@ -54,6 +55,9 @@ def check_review(data, expected):
 
 
 def render(data, image_path):
+    tag = data.get('lang', 'en')
+    ui = labels_for(tag, data.get('ui', {}))
+    direction_page = 'rtl' if locale_key(tag) in ('ar', 'fa', 'he', 'ur', 'ps', 'dv', 'yi') else 'ltr'
     image = upright(image_path)
     width, height = image.size
     cards, hotspots, nav, ids = [], [], [], []
@@ -67,17 +71,19 @@ def render(data, image_path):
             raise ValueError('Region box outside upright image: ' + rid)
         title, status = esc(region['title']), esc(region['status'])
         text = esc(region['text']).replace('\n', '<br>')
-        direction = esc(region.get('direction', '读序未确定；区域编号不表示阅读顺序。'))
-        evidence = esc(region.get('evidence', '原图局部；未补绘。'))
+        direction = esc(region.get('direction', ui['direction']))
+        evidence = esc(region.get('evidence', ui['evidence']))
         crop = image.crop((x, y, x2, y2))
         crop.thumbnail((1100, 1100))
-        cards.append(f'<article id="{rid}"><h2>{rid} · {title}</h2><b>{status}</b><div class="pair"><img loading="lazy" src="{embed(crop)}" alt="{title}原图局部"><div><p>{text}</p><p class="muted">{direction}</p><details><summary>证据与来源</summary><p>{evidence}</p>{links(region.get("sources", []))}</details></div></div></article>')
+        cards.append(f'<article id="{rid}"><h2><bdi>{rid}</bdi> · {title}</h2><b>{status}</b><div class="pair"><img loading="lazy" src="{embed(crop)}" alt="{esc(ui["crop"])} · {title}"><div><p>{text}</p><p class="muted">{direction}</p><details><summary>{esc(ui["details"])}</summary><p>{evidence}</p>{links(region.get("sources", []))}</details></div></div></article>')
         hotspots.append(f'<a class="hot" href="#{rid}" aria-label="{title}" style="left:{100*x/width}%;top:{100*y/height}%;width:{100*(x2-x)/width}%;height:{100*(y2-y)/height}%"><span>{rid}</span></a>')
-        nav.append(f'<a href="#{rid}">{rid} {title} · {status}</a>')
+        nav.append(f'<a href="#{rid}"><bdi>{rid}</bdi> {title} · {status}</a>')
     if not ids:
         raise ValueError('At least one region is required')
     values = {key: esc(data[key.lower()]) for key in ['TITLE', 'SUMMARY', 'LIMITS', 'DATE', 'VERSION']}
     values.update(FULL=embed(image), HOT=''.join(hotspots), NAV=''.join(nav), CARDS=''.join(cards), SOURCE='<p>'+esc(data.get('background', '')).replace('\n', '<br>')+'</p>'+links(data.get('sources', [])), IDS=json.dumps(ids))
+    values.update(LANG=tag, DIR=direction_page)
+    values.update({'UI_' + key.upper(): esc(value) for key, value in ui.items()})
     template = (Path(__file__).resolve().parent.parent / 'assets/photo-report.html').read_text(encoding='utf-8')
     # One pass: never replace tokens inside inserted image data or user text.
     return re.sub(r'\b('+'|'.join(values)+r')\b', lambda match: values[match.group()], template)
@@ -87,6 +93,7 @@ if __name__ == '__main__':
     parser.add_argument('data', type=Path)
     parser.add_argument('image', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--lang', help='Report UI language, e.g. fr or pt-BR')
     parser.add_argument('--log', type=Path)
     parser.add_argument('--review', type=Path, help='Region and phrase checklist JSON')
     parser.add_argument('--check', action='store_true', help='Check in Playwright before publishing')
@@ -97,6 +104,8 @@ if __name__ == '__main__':
         parser.error('Choose a .jsonl log')
     start = time.perf_counter()
     data = json.loads(args.data.read_text(encoding='utf-8'))
+    if args.lang:
+        data['lang'] = args.lang
     if args.review:
         check_review(data, json.loads(args.review.read_text(encoding='utf-8')))
         record(args.log, 'coverage-checked', time.perf_counter()-start)
